@@ -5,7 +5,7 @@ import hudson.model.Run;
 import hudson.plugins.performance.Messages;
 import hudson.plugins.performance.PerformanceReportMap;
 import hudson.plugins.performance.parsers.PerformanceReportParser;
-import hudson.util.StreamTaskListener;
+import hudson.util.LogTaskListener;
 import org.kohsuke.stapler.StaplerProxy;
 
 import java.io.IOException;
@@ -86,7 +86,8 @@ public class PerformanceBuildAction implements Action, StaplerProxy {
             }
         }
         try {
-            reportMap = new PerformanceReportMap(this, StreamTaskListener.fromStderr(), isInitNextLevel);
+            // Reports are reloaded here for a page, not a build, so their messages belong in the controller log
+            reportMap = new PerformanceReportMap(this, new LogTaskListener(logger, Level.INFO), isInitNextLevel);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Error creating new PerformanceReportMap()", e);
         }
