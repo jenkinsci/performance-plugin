@@ -58,6 +58,19 @@ import static org.junit.jupiter.api.Assertions.fail;
 class PerformancePublisherTest {
 
     @Test
+    @Issue("JENKINS-72405")
+    void constraintsStartAtThePublishingBuild(JenkinsRule jenkinsRule) throws Exception {
+        FreeStyleProject project = jenkinsRule.createFreeStyleProject();
+        FreeStyleBuild previous = jenkinsRule.buildAndAssertSuccess(project);
+        FreeStyleBuild publishing = jenkinsRule.buildAndAssertSuccess(project);
+        FreeStyleBuild newer = jenkinsRule.buildAndAssertSuccess(project);
+
+        assertEquals(List.of(publishing, previous), PerformancePublisher.buildsForConstraints(publishing));
+        assertEquals(List.of(newer, publishing, previous), PerformancePublisher.buildsForConstraints(newer));
+    }
+
+
+    @Test
     void testBuild(JenkinsRule jenkinsRule) throws Exception {
         FreeStyleProject p = jenkinsRule.createFreeStyleProject();
         p.getBuildersList().add(new TestBuilder() {
