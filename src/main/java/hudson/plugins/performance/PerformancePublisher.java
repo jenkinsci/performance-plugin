@@ -15,6 +15,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -35,6 +36,7 @@ import hudson.model.AbstractProject;
 import hudson.model.Action;
 import hudson.model.Items;
 import hudson.model.Result;
+import hudson.model.Job;
 import hudson.model.Run;
 import hudson.model.TaskListener;
 import hudson.plugins.performance.actions.ExternalBuildReportAction;
@@ -1037,6 +1039,12 @@ public class PerformancePublisher extends Recorder implements SimpleBuildStep {
         }
     }
 
+    static <J extends Job<J, R>, R extends Run<J, R>> List<R> buildsForConstraints(Run<J, R> run) {
+        // Constraints treat index zero as the current build, even if a newer build has started.
+        Predicate<R> throughCurrent = build -> build.getNumber() <= run.getNumber();
+        return run.getParent().getBuilds().filter(throughCurrent);
+    }
+
     /*
      * For mode "expert evaluation"
      */
@@ -1045,7 +1053,7 @@ public class PerformancePublisher extends Recorder implements SimpleBuildStep {
         ConstraintFactory factory = new ConstraintFactory();
         ConstraintSettings settings = new ConstraintSettings(listener, ignoreFailedBuilds, ignoreUnstableBuilds,
                 persistConstraintLog, getBaselineBuild());
-        ConstraintChecker checker = new ConstraintChecker(settings, run.getParent().getBuilds());
+        ConstraintChecker checker = new ConstraintChecker(settings, buildsForConstraints(run));
         ArrayList<ConstraintEvaluation> ceList = new ArrayList<>();
         try {
             ceList = checker.checkAllConstraints(factory.createConstraintClones(run, constraints));
@@ -1055,7 +1063,7 @@ public class PerformancePublisher extends Recorder implements SimpleBuildStep {
       /*
        * Create Report of evaluated constraints
        */
-        ConstraintReport cr = new ConstraintReport(ceList, run.getParent().getBuilds().iterator().next(), persistConstraintLog);
+        ConstraintReport cr = new ConstraintReport(ceList, run, persistConstraintLog);
         logger.print(cr.getLoggerMsg());
         /*
          * Determine build result
