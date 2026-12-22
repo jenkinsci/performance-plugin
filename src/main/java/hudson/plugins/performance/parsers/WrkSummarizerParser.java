@@ -175,7 +175,7 @@ public class WrkSummarizerParser extends AbstractParser {
     }
 
     /**
-     * Given a time string (eg: 0ms, 1m, 2s, 3h, etc.) parse and yield the time in
+     * Given a time string (eg: 5us, 0ms, 1m, 2s, 3h, etc.) parse and yield the time in
      * a specified time unit (millisecond, second, minute, hour)
      * <p>
      * If no result can be returned, a 0 value will result and any errors
@@ -188,15 +188,17 @@ public class WrkSummarizerParser extends AbstractParser {
     public long getTime(String timeString, TimeUnit tu) {
         double factor = 0;
 
-        timeString = timeString.trim().replaceAll("[^\\d\\.smh]", "");
+        timeString = timeString.trim().replaceAll("[^\\d\\.usmh]", "");
         String timeUnitString = timeString.replaceAll("[\\d\\.]", "");
-        String timeValueString = timeString.replaceAll("[smh]", "");
+        String timeValueString = timeString.replaceAll("[usmh]", "");
 
     /*
      * Calculate 'factor' so that we can get the input time in ms (eg: 5m =
      * 300000, 3s = 3000)
      */
-        if ("ms".equals(timeUnitString)) {
+        if ("us".equals(timeUnitString)) {
+            factor = 0.001;
+        } else if ("ms".equals(timeUnitString)) {
             factor = 1;
         } else if ("s".equals(timeUnitString)) {
             factor = 1000;
