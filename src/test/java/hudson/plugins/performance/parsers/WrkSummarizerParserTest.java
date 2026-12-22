@@ -61,6 +61,13 @@ class WrkSummarizerParserTest {
     }
 
     @Test
+    void testParseResultsWithMicroSecondResponseTimes() throws Exception {
+        PerformanceReport report = parser.parse(new File(getClass().getResource("/WrkResultsMicroseconds.wrk").getFile()));
+
+        assertEquals(0, report.getAverage());
+    }
+
+    @Test
     void testParseWithLatencyDistributionBuckets() {
         List<File> files = new ArrayList<File>(1);
         files.add(new File(getClass().getResource("/WrkResultsWithLatencyFlag.wrk").getFile()));
@@ -90,6 +97,10 @@ class WrkSummarizerParserTest {
 
     @Test
     void testParseTimeMeasurements() {
+        // microseconds
+        assertEquals(0, parser.getTime("635.91us", WrkSummarizerParser.TimeUnit.MILLISECOND));
+        assertEquals(1, parser.getTime("1500us", WrkSummarizerParser.TimeUnit.MILLISECOND));
+
         // milliseconds
         assertEquals(5, parser.getTime("5ms", WrkSummarizerParser.TimeUnit.MILLISECOND));
         assertEquals(5000, parser.getTime("5s", WrkSummarizerParser.TimeUnit.MILLISECOND));
