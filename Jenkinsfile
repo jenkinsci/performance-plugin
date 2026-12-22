@@ -9,7 +9,11 @@ node('linux-amd64') {
     }
 
     stage('Build') {
-        withEnv(['PATH+LOCAL=/home/jenkins/.local/bin']) {
+        // The system Python refuses pip installs (PEP 668), so use a virtual environment.
+        // It lives outside the checkout to keep the working tree clean for set.changelist.
+        def venv = "${pwd(tmp: true)}/venv"
+        sh "python3 -m venv '${venv}'"
+        withEnv(["PATH+VENV=${venv}/bin"]) {
             sh 'pip install --upgrade pip'
             sh 'pip install -r requirements.txt'
             
