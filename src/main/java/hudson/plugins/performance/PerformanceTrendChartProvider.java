@@ -7,6 +7,7 @@ import edu.hm.hafner.echarts.line.LineSeries;
 import edu.hm.hafner.echarts.line.LinesChartModel;
 import edu.hm.hafner.echarts.line.LinesDataSet;
 import edu.hm.hafner.echarts.line.SeriesBuilder;
+import hudson.Extension;
 import hudson.model.Run;
 import hudson.plugins.performance.actions.PerformanceBuildAction;
 import hudson.plugins.performance.reports.PerformanceReport;
@@ -24,14 +25,13 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.function.Function;
-import org.jenkinsci.plugins.variant.OptionalExtension;
 
 /**
  * The performance trends of the reports of a build in the trends of a build: the response time and the percentage of
  * errors of each report, as on the job page, and its throughput. Only the response time and the errors of the first
  * report are shown by default.
  */
-@OptionalExtension(requirePlugins = "metrics-aggregation")
+@Extension
 public class PerformanceTrendChartProvider extends TrendChartProvider {
 
     static final String ID = "performance";
