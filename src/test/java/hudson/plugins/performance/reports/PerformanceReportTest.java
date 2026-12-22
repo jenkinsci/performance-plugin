@@ -307,8 +307,9 @@ public class PerformanceReportTest {
         sample4.setSuccessful(false);
         report.addSample(sample4);
 
-        assertEquals(100, report.getAverage());
-        assertEquals(100, report.getUriReportMap().get("").getAverage());
+        // only the two successful samples count: (100 + 300) / 2
+        assertEquals(200, report.getAverage());
+        assertEquals(200, report.getUriReportMap().get("").getAverage());
 
         report = new PerformanceReport(DEFAULT_PERCENTILES);
         report.setExcludeResponseTime(true);

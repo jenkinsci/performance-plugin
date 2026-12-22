@@ -235,8 +235,8 @@ public class UriReport extends AbstractReport implements Serializable, ModelObje
 
     public long getAverage() {
         if (average == null) {
-            int samplesCount = samplesCount();
-            average = (samplesCount == 0) ? 0 : (long) SafeMaths.safeDivide(totalDuration, samplesCount);
+            int count = excludeResponseTime ? getDurations().size() : samplesCount();
+            average = (count == 0) ? 0 : (long) SafeMaths.safeDivide(totalDuration, count);
         }
         return average;
     }

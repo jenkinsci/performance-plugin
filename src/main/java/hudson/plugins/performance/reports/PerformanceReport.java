@@ -289,9 +289,20 @@ public class PerformanceReport extends AbstractReport implements Serializable,
 
     public long getAverage() {
         if (average == null) {
-            average = (samplesCount == 0) ? 0 : (long) SafeMaths.safeDivide(totalDuration, samplesCount);
+            int count = excludeResponseTime ? countIncludedDurations() : samplesCount;
+            average = (count == 0) ? 0 : (long) SafeMaths.safeDivide(totalDuration, count);
         }
         return average;
+    }
+
+    private int countIncludedDurations() {
+        synchronized (uriReportMap) {
+            int count = 0;
+            for (UriReport uriReport : uriReportMap.values()) {
+                count += uriReport.getDurations().size();
+            }
+            return count;
+        }
     }
 
     public double getAverageSizeInKb() {
