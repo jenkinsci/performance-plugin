@@ -56,8 +56,8 @@
     <properties>
         <changelist>999999-SNAPSHOT</changelist>
         <!-- https://www.jenkins.io/doc/developer/plugin-development/choosing-jenkins-baseline/ -->
-        <jenkins.baseline>2.516</jenkins.baseline>
-        <jenkins.version>${jenkins.baseline}.1</jenkins.version>
+        <jenkins.baseline>2.555</jenkins.baseline>
+        <jenkins.version>${jenkins.baseline}.3</jenkins.version>
         <gitHubRepo>jenkinsci/${project.artifactId}-plugin</gitHubRepo>
         <hpi.bundledArtifacts>commons-csv,hsqldb,jackcess,ucanaccess</hpi.bundledArtifacts>
         <hpi.strictBundledArtifacts>true</hpi.strictBundledArtifacts>
@@ -84,10 +84,26 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- minimum versions required by metrics-aggregation -->
+            <dependency>
+                <groupId>io.jenkins.plugins</groupId>
+                <artifactId>data-tables-api</artifactId>
+                <version>2.3.8-1673.vf661a_d2c895c</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jenkins.plugins</groupId>
+                <artifactId>echarts-api</artifactId>
+                <version>6.1.0-1392.v4a_7d145e6d11</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jenkins-ci.plugins</groupId>
+                <artifactId>junit</artifactId>
+                <version>1458.v38661c0638e2</version>
+            </dependency>
             <dependency>
                 <groupId>io.jenkins.tools.bom</groupId>
                 <artifactId>bom-${jenkins.baseline}.x</artifactId>
-                <version>6210.v69ea_fd8a_f010</version>
+                <version>7499.v83b_a_de8d2a_25</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -98,6 +114,17 @@
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
             <artifactId>gson-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.jenkins.plugins</groupId>
+            <artifactId>metrics-aggregation</artifactId>
+            <version>2.267.v4349b_02e790c</version>
+        </dependency>
+        <!-- the junit plugin detached from core is older than metrics-aggregation requires -->
+        <dependency>
+            <groupId>org.jenkins-ci.plugins</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.mockito</groupId>
