@@ -2,6 +2,7 @@ package hudson.plugins.performance.parsers;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import org.apache.commons.csv.CSVFormat;
@@ -90,7 +91,7 @@ public class JMeterCsvParser extends AbstractParser {
 
     protected String[] readCSVHeader(String line) {
         this.delimiter = lookingForDelimiter(line);
-        final String[] header = line.split(String.valueOf(delimiter));
+        final String[] header = line.split(Pattern.quote(String.valueOf(delimiter)));
         for (int i = 0; i < header.length; i++) {
             String field = header[i];
             if ("timestamp".equalsIgnoreCase(field)) {

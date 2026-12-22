@@ -114,4 +114,17 @@ class JMeterCsvParserTest {
         assertEquals(33, reportMap.get("Search").samplesCount());
         assertEquals(33, reportMap.get("Scenario").samplesCount());
     }
+
+    @Test
+    void canParseCsvFileWithRegexCharacterAsDelimiter() throws Exception {
+        final JMeterCsvParser parser = new JMeterCsvParser("test", PerformanceReportTest.DEFAULT_PERCENTILES);
+
+        final PerformanceReport report = parser.parse(new File(getClass().getResource("/JMeterCsvResultsPipe.csv").toURI()));
+
+        assertEquals('|', parser.delimiter);
+        assertEquals(2, report.samplesCount());
+        assertEquals(125, report.getAverage());
+        assertEquals(1, report.countErrors());
+        assertEquals(8, parser.readCSVHeader("timeStamp^elapsed^label^responseCode^threadName^success^bytes^sentBytes").length);
+    }
 }
