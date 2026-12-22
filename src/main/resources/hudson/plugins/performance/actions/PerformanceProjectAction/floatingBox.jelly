@@ -1,6 +1,6 @@
 <?jelly escape-by-default='true'?>
 <j:jelly xmlns:j="jelly:core" xmlns:l="/lib/layout">
-  <!-- the new job page has no trend if the new build page is on: the Performance Trend page of the job shows it -->
+  <!-- the new job page has no trend if the new build page is on: the trends of a build show it, see PerformanceTrendChartProvider, and so does the Performance Trend page of the job -->
   <l:userExperimentalFlag var="newJobPage" flagClassName="jenkins.model.experimentalflags.NewJobPageUserExperimentalFlag" />
   <l:userExperimentalFlag var="newBuildPage" flagClassName="jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag" />
   <j:if test="${!(newJobPage and newBuildPage) and from.isTrendVisibleOnProjectDashboard()}">

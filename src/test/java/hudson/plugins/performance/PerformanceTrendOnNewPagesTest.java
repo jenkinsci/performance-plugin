@@ -3,7 +3,6 @@ package hudson.plugins.performance;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
-import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import hudson.model.User;
 import java.net.URL;
@@ -20,7 +19,7 @@ import org.jvnet.hudson.test.junit.jupiter.WithJenkins;
 
 /**
  * The performance trend on the job page. With the new job page and the new build page, the job page has no trend: the
- * job's Performance Trend page shows it.
+ * trends of a build show it, see {@link PerformanceTrendChartProvider}, and so does the job's Performance Trend page.
  */
 @WithJenkins
 class PerformanceTrendOnNewPagesTest {
@@ -54,7 +53,6 @@ class PerformanceTrendOnNewPagesTest {
 
     @Test
     void newJobAndBuildPagesHaveNoTrend() throws Exception {
-        assumeTrue(hasNewJobPage(), "Jenkins has the new job page");
         assertThat(jobPage("alice"), not(containsString(TREND)));
     }
 
@@ -66,18 +64,6 @@ class PerformanceTrendOnNewPagesTest {
     @Test
     void classicJobPageShowsTrend() throws Exception {
         assertThat(jobPage("classic"), containsString(TREND));
-    }
-
-    /**
-     * Whether Jenkins has the new job page, i.e. is 2.533 or newer.
-     */
-    private static boolean hasNewJobPage() {
-        try {
-            Class.forName("jenkins.model.experimentalflags.NewJobPageUserExperimentalFlag");
-            return true;
-        } catch (ClassNotFoundException e) {
-            return false;
-        }
     }
 
     private String jobPage(String user) throws Exception {
