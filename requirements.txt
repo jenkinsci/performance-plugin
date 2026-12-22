@@ -2,3 +2,5 @@ virtualenv
 bzt
 urwid>=3.0.2,<4.0.0
 apiritif
+# No wheel for Python 3.14 yet, so skip compiling it: that needs the Python headers.
+fuzzyset2 --config-settings="--global-option=--pure-python"
