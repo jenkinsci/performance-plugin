@@ -70,10 +70,10 @@ public class ParserDetector {
     }
 
     /**
-     * Detect WRK report type using pattern "Running .*s test @.*"
+     * Detect WRK report type using pattern "Running .*[sm] test @.*"
      */
     private static boolean isWRKFileType(String line) {
-        String patternString = "Running .*s test @.*";
+        String patternString = "Running .*[sm] test @.*";
 
         Pattern pattern = Pattern.compile(patternString);
 
