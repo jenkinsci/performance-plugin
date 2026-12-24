@@ -26,7 +26,7 @@ public abstract class AbstractParser extends PerformanceReportParser {
     protected transient SimpleDateFormat format;
 
     static final String[] DATE_FORMATS = new String[]{
-            "yyyy/MM/dd HH:mm:ss.SSS", "yyyy-MM-dd HH:mm:ss.SSS", "yyyy-MM-dd HH:mm:ss,SSS", "yyyy/mm/dd HH:mm:ss"
+            "yyyy/MM/dd HH:mm:ss.SSS", "yyyy-MM-dd HH:mm:ss.SSS", "yyyy-MM-dd HH:mm:ss,SSS", "yyyy/MM/dd HH:mm:ss"
     };
 
     protected String percentiles;
