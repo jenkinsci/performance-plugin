@@ -36,7 +36,7 @@ import hudson.plugins.performance.reports.PerformanceReport;
  */
 public class IagoParser extends AbstractParser {
 
-    private static final String STATS_DATE_FORMAT = "yyyymmdd-HH:mm:ss.SSS";
+    private static final String STATS_DATE_FORMAT = "yyyyMMdd-HH:mm:ss.SSS";
 
     @Extension
     public static class DescriptorImpl extends PerformanceReportParserDescriptor {

@@ -5,8 +5,12 @@ import hudson.plugins.performance.reports.PerformanceReportTest;
 import hudson.plugins.performance.reports.UriReport;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.io.File;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -31,6 +35,16 @@ class JMeterCsvParserTest {
     void canParseCsvFile() throws Exception {
         final JMeterCsvParser parser = new JMeterCsvParser(NO_GLOB, PerformanceReportTest.DEFAULT_PERCENTILES);
         parseAndVerifyResult(parser, reportFile);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"2026/12/24 10:15:30", "2026/12/24 10:15:30.000", "2026-12-24 10:15:30.000", "2026-12-24 10:15:30,000"})
+    void parsesTimestampOfEachFormat(String timestamp) {
+        final JMeterCsvParser parser = new JMeterCsvParser("test", PerformanceReportTest.DEFAULT_PERCENTILES);
+
+        final Date date = parser.parseTimestamp(timestamp);
+
+        assertEquals("2026-12-24 10:15:30.000", new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS").format(date));
     }
 
     @Test

@@ -16,6 +16,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Collection;
 
@@ -41,6 +42,7 @@ class IagoParserTest {
         assertEquals((float) 1.0, sample.getSummarizerErrors(), 0.0);
         assertEquals(3, sample.getDuration());
         assertEquals(key, sample.getUri());
+        assertEquals("2014-06-11 21:34:01.224", new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS").format(sample.getDate()));
     }
 
     @Test
