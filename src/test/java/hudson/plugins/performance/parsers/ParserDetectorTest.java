@@ -1,6 +1,9 @@
 package hudson.plugins.performance.parsers;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.jvnet.hudson.test.Issue;
 
 import java.io.ByteArrayInputStream;
@@ -8,6 +11,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.SequenceInputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -44,6 +49,16 @@ public class ParserDetectorTest {
 
         filePath = getClass().getResource("/test_results_stats.csv").toURI().getPath();
         assertEquals(LocustParser.class.getSimpleName(), ParserDetector.detect(filePath));
+    }
+
+    // wrk prints the duration in seconds or minutes
+    @ParameterizedTest
+    @ValueSource(strings = {"30s", "1m", "60m"})
+    void testWrkDurations(String duration, @TempDir Path dir) throws Exception {
+        Path report = Files.writeString(dir.resolve("report.txt"),
+                "Running " + duration + " test @ http://127.0.0.1:8080/index.html\n  12 threads and 400 connections\n");
+
+        assertEquals(WrkSummarizerParser.class.getSimpleName(), ParserDetector.detect(report.toString()));
     }
 
     @Issue("JENKINS-44317")
