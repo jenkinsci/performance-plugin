@@ -195,19 +195,39 @@ public class PerformanceReportTest {
     @Test
     void testCanGetCorrect95LineValue() throws IOException, URISyntaxException {
         PerformanceReport performanceReport = parseOneJMeter(new File(getClass().getResource("/JMeterResultsTenSamples.jtl").toURI()));
-        assertEquals(9L, performanceReport.get95Line());
+        assertEquals(10L, performanceReport.get95Line());
     }
 
     @Test
     void testCanGetCorrect90LineValueWithThreeSamples() throws IOException, URISyntaxException {
         PerformanceReport performanceReport = parseOneJMeter(new File(getClass().getResource("/JMeterResultsThreeSamples.jtl").toURI()));
-        assertEquals(2L, performanceReport.get90Line());
+        assertEquals(3L, performanceReport.get90Line());
     }
 
     @Test
     void testCanGetCorrect95LineValueWithThreeSamples() throws IOException, URISyntaxException {
         PerformanceReport performanceReport = parseOneJMeter(new File(getClass().getResource("/JMeterResultsThreeSamples.jtl").toURI()));
-        assertEquals(2L, performanceReport.get95Line());
+        assertEquals(3L, performanceReport.get95Line());
+    }
+
+    @Test
+    void testPercentileRankIsRoundedUp() {
+        long[] durations = {1698, 1702, 1754, 1766, 1774, 1805, 1821, 1892, 2069, 2345, 2643, 2920, 4511, 5075};
+        PerformanceReport performanceReport = new PerformanceReport(DEFAULT_PERCENTILES);
+        for (long duration : durations) {
+            HttpSample sample = new HttpSample();
+            sample.setUri("uri");
+            sample.setDate(new Date());
+            sample.setSuccessful(true);
+            sample.setDuration(duration);
+            performanceReport.addSample(sample);
+        }
+        UriReport uriReport = performanceReport.getUriReportMap().get("uri");
+
+        assertEquals(1821L, performanceReport.getMedian());
+        assertEquals(4511L, performanceReport.get90Line());
+        assertEquals(1821L, uriReport.getMedian());
+        assertEquals(4511L, uriReport.get90Line());
     }
 
     @Test

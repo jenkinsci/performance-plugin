@@ -71,6 +71,11 @@ class UriReportTest {
 	}
 
     @Test
+    void testGetMedian() {
+        assertEquals(AVERAGE, uriReport.getMedian());
+    }
+
+    @Test
     void testIsFailed() {
         assertTrue(uriReport.isFailed());
     }
