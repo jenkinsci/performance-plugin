@@ -82,8 +82,6 @@ public class PerformanceProjectAction implements Action {
 
     public final Job<?, ?> job;
 
-    private List<String> performanceReportList;
-
     public String getDisplayName() {
         return Messages.ProjectAction_DisplayName();
     }
@@ -774,7 +772,7 @@ public class PerformanceProjectAction implements Action {
 
     @NonNull
     public List<String> getPerformanceReportList() {
-        this.performanceReportList = new ArrayList<>(0);
+        List<String> performanceReportList = new ArrayList<>(0);
         if (null == this.job) {
             return performanceReportList;
         }
@@ -795,12 +793,12 @@ public class PerformanceProjectAction implements Action {
                     File[] entryFiles = entry.listFiles();
                     if (entryFiles != null) {
                         for (File e : Objects.requireNonNull(entryFiles)) {
-                            this.performanceReportList.add(e.getName());
+                            performanceReportList.add(e.getName());
                         }
                     }
 
                 } else {
-                    this.performanceReportList.add(entry.getName());
+                    performanceReportList.add(entry.getName());
                 }
 
             }
@@ -812,11 +810,7 @@ public class PerformanceProjectAction implements Action {
 
         Collections.sort(performanceReportList);
 
-        return this.performanceReportList;
-    }
-
-    public void setPerformanceReportList(List<String> performanceReportList) {
-        this.performanceReportList = performanceReportList;
+        return performanceReportList;
     }
 
     public boolean isTrendVisibleOnProjectDashboard() {
