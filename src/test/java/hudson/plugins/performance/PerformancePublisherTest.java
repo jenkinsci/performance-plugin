@@ -155,8 +155,8 @@ class PerformancePublisherTest {
                 "\t<average>7930</average>\n" +
                 "\t<min>501</min>\n" +
                 "\t<median>598</median>\n" +
-                "\t<ninetieth>14720</ninetieth>\n" +
-                "\t<ninetyFifth>14720</ninetyFifth>\n" +
+                "\t<ninetieth>15902</ninetieth>\n" +
+                "\t<ninetyFifth>15902</ninetyFifth>\n" +
                 "\t<max>15902</max>\n" +
                 "\t<httpCode>200</httpCode>\n" +
                 "\t<errors>0.0</errors>\n" +
@@ -167,8 +167,8 @@ class PerformancePublisherTest {
                 "\t<average>354</average>\n" +
                 "\t<min>58</min>\n" +
                 "\t<median>63</median>\n" +
-                "\t<ninetieth>278</ninetieth>\n" +
-                "\t<ninetyFifth>278</ninetyFifth>\n" +
+                "\t<ninetieth>1017</ninetieth>\n" +
+                "\t<ninetyFifth>1017</ninetyFifth>\n" +
                 "\t<max>1017</max>\n" +
                 "\t<httpCode>200</httpCode>\n" +
                 "\t<errors>0.0</errors>\n" +

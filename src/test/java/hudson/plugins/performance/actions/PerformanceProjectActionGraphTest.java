@@ -70,7 +70,7 @@ class PerformanceProjectActionGraphTest extends AbstractGraphGenerationTest {
     void testRespondingTimeGraph() throws Exception {
         setGraphType(PerformancePublisher.MRT);
         target.doRespondingTimeGraph(request, response);
-        assertArrayEquals(new Number[]{14720L, 14720L, 4142L, 501L}, toArray(target.dataset));
+        assertArrayEquals(new Number[]{15902L, 15902L, 4142L, 501L}, toArray(target.dataset));
     }
 
     @Test

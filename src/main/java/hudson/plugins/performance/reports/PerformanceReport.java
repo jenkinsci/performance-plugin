@@ -341,8 +341,7 @@ public class PerformanceReport extends AbstractReport implements Serializable,
                 return 0;
             }
 
-            final double percentInDecimals = percentage / 100;
-            int indexToReturn = ((int) (durationsSortedBySize.size() * percentInDecimals)) - 1;
+            int indexToReturn = (int) Math.ceil(durationsSortedBySize.size() * percentage / 100) - 1;
 
             // Make sure a valid index is used.
             if (indexToReturn < 0) {
