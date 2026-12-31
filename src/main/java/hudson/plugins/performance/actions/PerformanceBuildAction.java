@@ -80,7 +80,8 @@ public class PerformanceBuildAction implements Action, StaplerProxy {
             WeakReference<PerformanceReportMap> wr = this.performanceReportMap;
             if (wr != null) {
                 reportMap = wr.get();
-                if (reportMap != null) {
+                // Reports loaded for the page of a later build are not compared with their previous build
+                if (reportMap != null && (reportMap.isTopLevel() || !isInitNextLevel)) {
                     return reportMap;
                 }
             }

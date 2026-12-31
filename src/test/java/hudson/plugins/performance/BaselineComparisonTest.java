@@ -8,6 +8,7 @@ import hudson.plugins.performance.reports.PerformanceReport;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.jvnet.hudson.test.Issue;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -148,6 +149,25 @@ class BaselineComparisonTest extends AbstractGraphGenerationTest {
         assertEquals(Long.valueOf(10), percentilesDiffValues.get(90.0));
         assertEquals(Long.valueOf(10), percentilesDiffValues.get(95.0));
         assertEquals(Long.valueOf(10), percentilesDiffValues.get(100.0));
+    }
+
+    @Test
+    @Issue("JENKINS-57120")
+    void testNegativeBaselineBuildComparesWithPreviousBuild() throws Exception {
+        PerformanceReport report = reportMapForPreviousBuild.get(LABEL);
+        report.setBaselineBuild(-1);
+
+        new PerformanceReportMap(prevAction, mock(TaskListener.class)) {
+            @Override
+            protected void parseReports(Run<?, ?> build, TaskListener listener, PerformanceReportCollector collector, String filename) throws IOException {
+                setPerformanceReportMap(reportMapForPreviousBuild);
+            }
+        };
+
+        // Comparison between build 4 and previous 3.
+        assertEquals(0, report.getBaselineBuild());
+        assertEquals(10, report.getAverageDiff());
+        assertEquals(33, report.getSamplesCountDiff());
     }
 
     @Test
