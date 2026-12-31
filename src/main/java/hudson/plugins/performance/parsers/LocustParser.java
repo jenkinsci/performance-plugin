@@ -63,7 +63,6 @@ public class LocustParser extends AbstractParser {
             long max = Double.valueOf(record.get(ReportColumns.Max.getColumn())).longValue();
             long failures = Double.valueOf(record.get(ReportColumns.Failures.getColumn())).longValue();
             long success = Double.valueOf(record.get(ReportColumns.Requests.getColumn())).longValue();
-            long errors = (long) ((double) failures / success);
             long avgContentSize = Double.valueOf(record.get(ReportColumns.AvgContentSize.getColumn())).longValue();
 
             if (name.equals("Aggregated")) {
@@ -71,7 +70,8 @@ public class LocustParser extends AbstractParser {
                 report.setSummarizerAvg(average);
                 report.setSummarizerMin(min);
                 report.setSummarizerMax(max);
-                report.setSummarizerErrors(Float.toString(errors));
+                float errorPercent = success == 0 ? 0 : (float) failures / success * 100;
+                report.setSummarizerErrors(Float.toString(errorPercent));
             } else {
                 HttpSample sample = new HttpSample();
                 sample.setSuccessful(failures == 0);
@@ -81,7 +81,7 @@ public class LocustParser extends AbstractParser {
                 sample.setSummarizerMin(min);
                 sample.setDuration(average);
                 sample.setSummarizerSamples(success);
-                sample.setSummarizerErrors(errors);
+                sample.setSummarizerErrors(failures);
                 sample.setSizeInKb(avgContentSize * success);
                 sample.setDate(now);
                 report.addSample(sample);
