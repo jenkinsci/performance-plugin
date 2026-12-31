@@ -59,6 +59,12 @@ public class PerformanceReportMap implements ModelObject {
      * an individual report.
      */
     private Map<String, PerformanceReport> performanceReportMap = new LinkedHashMap<>();
+
+    /**
+     * Whether the reports are compared with those of the previous build (or of the baseline build).
+     */
+    private final boolean isTopLevel;
+
     private static final String PERFORMANCE_REPORTS_DIRECTORY = "performance-reports";
     private static final String PLUGIN_NAME = "performance";
     private static final String TRENDREPORT_LINK = "trendReport";
@@ -76,6 +82,7 @@ public class PerformanceReportMap implements ModelObject {
     public PerformanceReportMap(final PerformanceBuildAction buildAction,
                          TaskListener listener, boolean isTopLevel) throws IOException {
         this.buildAction = buildAction;
+        this.isTopLevel = isTopLevel;
         parseReports(getBuild(), listener, new PerformanceReportCollector() {
 
             public void addAll(Collection<PerformanceReport> reports) {
@@ -147,6 +154,14 @@ public class PerformanceReportMap implements ModelObject {
     public boolean ifModePerformancePerTestCaseUsed() {
         PerformancePublisher publisher = getPublisher();
         return publisher == null || publisher.isModePerformancePerTestCase();
+    }
+
+    /**
+     * @return {@code false} if the reports were only loaded to compare another build with them,
+     * which leaves out their own comparison
+     */
+    public boolean isTopLevel() {
+        return isTopLevel;
     }
 
     public Map<String, PerformanceReport> getPerformanceReportMap() {

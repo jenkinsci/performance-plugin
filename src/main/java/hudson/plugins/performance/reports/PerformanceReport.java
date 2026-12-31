@@ -596,8 +596,11 @@ public class PerformanceReport extends AbstractReport implements Serializable,
         return baselineBuild;
     }
 
+    /**
+     * @param baselineBuild number of the build to compare with, 0 or less for the previous build
+     */
     public void setBaselineBuild(int baselineBuild) {
-        this.baselineBuild = baselineBuild;
+        this.baselineBuild = Math.max(0, baselineBuild);
     }
 
     /**
