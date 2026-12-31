@@ -379,7 +379,7 @@ public class RelativeConstraint extends AbstractConstraint {
             buildsToAnalyze.addAll(evaluatePreviousBuilds(builds));
         }
         if (getPreviousResultsBlock().isChoiceBaselineBuild()) {
-            buildsToAnalyze.add(builds.get(getSettings().getBaselineBuild()));
+            buildsToAnalyze.addAll(evaluateBaselineBuild(builds));
         }
         setPreviousResults(buildsToAnalyze.size());
         if (!buildsToAnalyze.isEmpty()) {
@@ -477,6 +477,27 @@ public class RelativeConstraint extends AbstractConstraint {
             i++;
         }
         return result;
+    }
+
+    /**
+     * Is executed when the RadioButton "Compare with baseline build" is chosen. Determines the build
+     * with the baseline build number. Without a baseline build number this is the previous build, as
+     * in the performance report.
+     *
+     * @param builds all builds that are saved in Jenkins
+     * @return build list with the baseline build, empty if this build does not exist
+     */
+    private List<Run<?, ?>> evaluateBaselineBuild(List<? extends Run<?, ?>> builds) {
+        int baselineBuild = getSettings().getBaselineBuild();
+        for (Run<?, ?> build : builds) {
+            if (build.equals(builds.get(0))) {
+                continue;
+            }
+            if (baselineBuild > 0 ? build.getNumber() == baselineBuild : !build.isBuilding()) {
+                return Collections.singletonList(build);
+            }
+        }
+        return Collections.emptyList();
     }
 
     /**
