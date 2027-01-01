@@ -118,7 +118,7 @@
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
             <artifactId>metrics-aggregation</artifactId>
-            <version>2.267.v4349b_02e790c</version>
+            <version>2.301.v32da_c76a_4e5a_</version>
         </dependency>
         <!-- the junit plugin detached from core is older than metrics-aggregation requires -->
         <dependency>
