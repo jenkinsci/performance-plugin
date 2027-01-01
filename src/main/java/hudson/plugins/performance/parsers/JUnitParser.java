@@ -63,11 +63,14 @@ public class JUnitParser extends AbstractParser {
         parser.parse(reportFile, new DefaultHandler() {
             private HttpSample currentSample;
             private int status;
+            private boolean skipped;
 
             @Override
             public void endElement(String uri, String localName, String qName) throws SAXException {
                 if (("testsuite".equalsIgnoreCase(qName) || "testcase".equalsIgnoreCase(qName)) && status != 0) {
-                    report.addSample(currentSample);
+                    if (!skipped) {
+                        report.addSample(currentSample);
+                    }
                     status = 0;
                 }
             }
@@ -75,7 +78,8 @@ public class JUnitParser extends AbstractParser {
             /**
              * JUnit XML format is: tag "testcase" with attributes: "name" and
              * "time". If there is one error, there is an other tag, "failure"
-             * inside testcase tag. SOAPUI uses JUnit format
+             * inside testcase tag. SOAPUI uses JUnit format. Skipped tests are
+             * left out, unless they also have an error, e.g. from the teardown.
              */
             @Override
             public void startElement(String uri, String localName, String qName, Attributes attributes) throws SAXException {
@@ -84,6 +88,7 @@ public class JUnitParser extends AbstractParser {
                         report.addSample(currentSample);
                     }
                     status = 1;
+                    skipped = false;
                     currentSample = new HttpSample();
                     try {
                     	String timestamp = attributes.getValue("timestamp");
@@ -96,6 +101,8 @@ public class JUnitParser extends AbstractParser {
                     currentSample.setSuccessful(true);
                     currentSample.setUri(attributes.getValue("classname") + "." + attributes.getValue("name"));
                     currentSample.setErrorObtained(false);
+                } else if ("skipped".equalsIgnoreCase(qName)) {
+                    skipped = true;
                 } else if ("failure".equalsIgnoreCase(qName) && status != 0) {
                     currentSample.setErrorObtained(false);
                     currentSample.setSuccessful(false);
