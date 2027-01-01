@@ -174,7 +174,7 @@
         <dependency>
             <groupId>io.github.spannm</groupId>
             <artifactId>ucanaccess</artifactId>
-            <version>5.4.0</version>
+            <version>5.5.0</version>
             <exclusions>
                 <exclusion>
                     <groupId>commons-codec</groupId>
