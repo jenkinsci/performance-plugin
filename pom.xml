@@ -98,7 +98,7 @@
             <dependency>
                 <groupId>org.jenkins-ci.plugins</groupId>
                 <artifactId>junit</artifactId>
-                <version>1458.v38661c0638e2</version>
+                <version>1482.vc2ec2cc6808e</version>
             </dependency>
             <dependency>
                 <groupId>io.jenkins.tools.bom</groupId>
